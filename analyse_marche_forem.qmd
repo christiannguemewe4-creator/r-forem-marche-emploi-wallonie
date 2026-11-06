@@ -1,0 +1,547 @@
+---
+title: "Le marché de l'emploi wallon vu par les offres du Forem"
+subtitle: "Photo du 1er novembre 2026, avec un zoom sur les métiers data"
+author: "Christian Nguemewe"
+lang: fr
+format:
+  html:
+    toc: true
+    code-fold: true
+embed-resources: true
+---
+
+## Chargement des données
+
+```{r}
+data <- read.csv2("data/offres_forem_2026-11-01.csv")
+dim(data)
+```
+
+```{r}
+head(data)
+```
+
+```{r}
+names(data)
+```
+
+```{r}
+str(data)
+```
+
+## Contexte et questions
+
+```{r}
+unique(data$lieuxtravailregion)
+```
+
+## Nettoyage des données
+
+```{r}
+data[data == ""] <- NA
+```
+
+```{r}
+colSums(is.na(data))
+```
+
+```{r}
+round(colMeans(is.na(data)) * 100, 1)
+```
+
+```{r}
+pct_na <- round(colMeans(is.na(data)) * 100, 1)
+sort(pct_na,decreasing = TRUE)
+```
+
+```{r}
+sum(duplicated(data))
+```
+
+```{r}
+sans_id <- data[ , -c(1, 21, 22)]
+sum(duplicated(sans_id))
+```
+
+```{r}
+data <- data[!duplicated(sans_id), ]
+dim(data)
+```
+
+## Question 1 : Où recrute-t-on ?
+
+```{r}
+Wallonie <- sum(grepl("RÉGION WALLONNE", data$lieuxtravailregion))
+Flandre <- sum(grepl("RÉGION FLAMANDE", data$lieuxtravailregion))
+Bruxelles <- sum(grepl("BRUXELLES", data$lieuxtravailregion))
+```
+
+Une offre peut concerner plusieurs régions : elle est alors comptée dans chacune. 124 offres sans région précise (Belgique sans précision, ou étranger) ne sont pas comptées.
+
+```{r}
+nrow(data)
+```
+
+```{r}
+pct_wallonie <- round((Wallonie)/nrow(data) * 100, 1)
+pct_wallonie
+pct_Flandre <- round((Flandre)/nrow(data) * 100, 1)
+pct_Flandre
+pct_Bruxelles <- round((Bruxelles)/nrow(data) * 100, 1)
+pct_Bruxelles
+
+```
+
+ conclusion
+79,7 % des offres concernent un poste en Wallonie, contre 14,2 % en Flandre et 5,9 % à Bruxelles. Cette répartition s’explique par la source : le Forem est le service public de l’emploi wallon. Les offres de Flandre et de Bruxelles sont surtout diffusées par leurs propres services (VDAB et Actiris) : ces chiffres ne mesurent donc pas le marché de l’emploi de ces régions.
+
+
+```{r}
+Hainaut <- sum(grepl("Province du Hainaut", data$lieuxtravailregion))
+Liège <- sum(grepl("Province de Liège", data$lieuxtravailregion))
+Namur <- sum(grepl("Province de Namur", data$lieuxtravailregion))
+Brabant_Wallon <- sum(grepl("Province du Brabant Wallon", data$lieuxtravailregion))
+Luxembourg <- sum(grepl("Province du Luxembourg", data$lieuxtravailregion))
+Hainaut
+Liège
+Namur
+Brabant_Wallon
+Luxembourg
+
+```
+```{r}
+pct_Liège <- round((Liège)/nrow(data) * 100, 1)
+pct_Liège
+pct_Hainaut <- round((Hainaut)/nrow(data) * 100, 1)
+pct_Hainaut
+pct_Namur <- round((Namur)/nrow(data) * 100, 1)
+pct_Namur
+pct_Brabant_Wallon <- round((Brabant_Wallon)/nrow(data) * 100, 1)
+pct_Brabant_Wallon
+pct_Luxembourg <- round((Luxembourg)/nrow(data) * 100, 1)
+pct_Luxembourg
+```
+```{r}
+c(Hainaut = pct_Hainaut, Namur = pct_Namur,Liège = pct_Liège, Brabant_Wallon = pct_Brabant_Wallon, Luxembourg = pct_Luxembourg)
+cla_wallonie <- c(Hainaut = pct_Hainaut, Namur = pct_Namur,Liège = pct_Liège, Brabant_Wallon = pct_Brabant_Wallon, Luxembourg = pct_Luxembourg)
+sort(cla_wallonie, decreasing = TRUE)
+```
+Le Hainaut concentre le plus d’offres (6 943, soit 28,0 % des offres), suivi de la province de Liège (5 873, soit 23,7 %). Ce sont les deux provinces les plus peuplées de Wallonie, avec ses plus grandes villes (Charleroi, Mons, Liège). Le Brabant wallon arrive en dernier (8,0 %) : proche de Bruxelles, il voit une partie de ses habitants travailler dans la capitale
+
+```{r}
+barplot(sort(cla_wallonie, decreasing = TRUE),cex.names = 0.7,
+        main = "Offres d’emploi du Forem par province wallonne",
+        ylab = "% offres d'emploi",
+       xlab = "Province wallonne" ,col = "steelblue")
+```
+À elles seules, les provinces du Hainaut (28,0 %) et de Liège (23,7 %) concentrent plus de la moitié des offres d’emploi diffusées par le Forem.
+
+### Question 2 : quels contrats ?
+#Étape 1 : créer la colonne
+
+```{r}
+data$contrat_groupe <- ifelse(data$typecontrat == "Durée indéterminée", "CDI",
+               ifelse(data$typecontrat == "Durée déterminée", "CDD",
+               ifelse( grepl("Intérimaire", data$typecontrat) ,  "Intérimaire", "Autres")))
+```
+
+```{r}
+table(data$contrat_groupe)
+```
+
+```{r}
+
+pct_contrat <- round((table(data$contrat_groupe))/nrow(data) * 100, 1)
+pct_contrat
+sort(pct_contrat, decreasing = TRUE)
+```
+
+```{r}
+barplot(sort(pct_contrat, decreasing = TRUE),cex.names = 0.7,
+        main = "Offres d’emploi du Forem par type de contrat",
+        ylab = "% offres d'emploi",
+       xlab = "Type contrat" ,col = "steelblue")
+```
+L’intérim domine largement avec 15 917 offres (64,1 %), suivi du CDI (6 505 offres, 26,2 %). La catégorie Autre (étudiant, flexi-job, remplacement…) ne représente que 2,5 % des offres. Ce poids de l’intérim s’explique en partie par la source : une grande partie des offres diffusées par le Forem proviennent d’agences d’intérim partenaires. Pour un chercheur d’emploi, l’intérim n’est pas forcément une impasse : 7 offres d’intérim sur 10 proposent une option vers un CDI.
+
+### Question 3 (les métiers)
+###Étape 1 : « Non renseigné
+```{r}
+
+data$metier_groupe <- data$metier
+data[data == ""] <- NA
+data$metier_groupe[is.na(data$metier_groupe)] <- "Non renseigné"
+sum(data$metier_groupe == "Non renseigné")
+```
+```{r}
+nb_metier <- sort(table(data$metier_groupe),decreasing = TRUE)
+head(nb_metier, 15)
+```
+
+
+```{r}
+par(mar = c(5, 20, 4, 2))
+barplot(rev(head(nb_metier, 15)), cex.names = 0.7,
+        horiz = TRUE,
+        las = 1,
+        main = "15 metiers avec plus d offres",
+        xlab = "Nombre d'offres", col = c(rep("steelblue", 14), "gray"))
+
+```
+
+### Interpretation
+Le premier « métier » du classement est en réalité l’absence d’information : 2 907 offres (11,7 %) n’ont pas de métier renseigné. Parmi les vrais métiers, le transport routier domine : il apparaît sous deux intitulés (conduite longue distance et conducteur de poids-lourd), qui totalisent 1 364 offres. Le reste du top 15 est dominé par des métiers techniques et manuels : mécanique, maintenance, électricité, soudage, usinage.
+
+## Question 4 : quelles exigences ?
+### 4a. Le niveau d'études.
+ Etape:1 sans_info
+
+ 
+
+```{r}
+sum(is.na(data$niveauxetudes))
+```
+```{r}
+sum(!is.na(data$niveauxetudes))
+```
+
+```{r}
+sum(is.na(data$niveauxetudesisced2011))
+```
+
+
+```{r}
+sum(!is.na(data$niveauxetudesisced2011))
+```
+
+```{r}
+length(unique(data$niveauxetudes))
+```
+
+```{r}
+length(unique(data$niveauxetudesisced2011))
+```
+```{r}
+master_plus <- sum(grepl("08|09", data$niveauxetudesisced2011))
+bachelier <- sum(grepl("06|07", data$niveauxetudesisced2011))
+secondaire <- sum(grepl("03|04|05", data$niveauxetudesisced2011))
+primaire <- sum(grepl("01|02", data$niveauxetudesisced2011))
+master_plus
+bachelier
+secondaire
+primaire
+
+```
+```{r}
+data$etude_groupe <- data$niveauxetudesisced2011
+data[data == ""] <- NA
+data$etude_groupe[is.na(data$etude_groupe)] <- "Non renseigné"
+sum(data$etude_groupe == "Non renseigné")
+```
+
+
+```{r}
+ nb_reins <- sum(!is.na(data$niveauxetudesisced2011))
+nb_reins
+```
+
+
+
+```{r}
+pct_master_plus <- round((master_plus)/nb_reins * 100, 1)
+pct_master_plus
+pct_bachelier <- round((bachelier)/nb_reins * 100, 1)
+pct_bachelier
+pct_secondaire <- round((secondaire)/nb_reins * 100, 1)
+pct_secondaire
+pct_primaire <- round((primaire)/nb_reins * 100, 1)
+pct_primaire
+
+```
+
+
+
+
+```{r}
+
+cla_niv_etude <- c( Primaire = pct_primaire ,Secondaire = pct_secondaire , Bachelier = pct_bachelier ,"Master ou plus" = pct_master_plus)
+cla_niv_etude
+
+```
+
+
+```{r}
+   
+barplot(cla_niv_etude,
+        cex.names = 0.7,
+        las = 1,
+        main = "Niveau d'études demandé\n(% des offres où il est renseigné)",
+        ylab = "% d'offres",
+        col = "steelblue")
+```
+#### Interprétation
+Parmi les offres du Forem où le niveau d'études est renseigné, le **secondaire** domine (47,5 %), suivi du **primaire** (32,8 %). À eux deux, ils représentent **80,3 %** des offres. Le bachelier (18,0 %) et le master ou plus (3,0 %) ne pèsent que 21 %.
+
+Ce résultat est cohérent avec les questions précédentes : les offres du Forem concernent surtout des métiers peu qualifiés, comme le transport et la logistique (question 3), et passent majoritairement par l'intérim (64,1 %, question 2).
+
+**Limites :**
+- Le niveau d'études n'est renseigné que pour 7 513 offres sur 24 817 (30 %). Rien ne garantit que ces offres soient représentatives des autres.
+- Le total dépasse 100 % (101,3 %) : certaines offres acceptent plusieurs niveaux et sont comptées dans plusieurs catégories.
+
+### 4b. Les langues
+```{r}
+sum(!is.na(data$langues))
+```
+
+```{r}
+sum(!is.na(data$languescodeiso2))
+```
+```{r}
+length(unique(data$langues))
+```
+
+```{r}
+length(unique(data$languescodeiso2))
+```
+```{r}
+head(sort(table(data$languescodeiso2), decreasing = TRUE), 10)
+```
+
+
+```{r}
+francais <- sum(grepl("FR", data$languescodeiso2))
+neerlandais <- sum(grepl("NL", data$languescodeiso2))
+anglais <- sum(grepl("EN", data$languescodeiso2))
+allemand <- sum(grepl("DE", data$languescodeiso2))
+francais
+neerlandais
+anglais
+allemand
+```
+```{r}
+ nb_lang <- sum(!is.na(data$languescodeiso2))
+nb_lang
+```
+
+```{r}
+pct_francais <- round((francais)/nb_lang * 100, 1)
+pct_francais
+pct_neerlandais <- round((neerlandais)/nb_lang * 100, 1)
+pct_neerlandais
+pct_anglais <- round((anglais)/nb_lang * 100, 1)
+pct_anglais
+pct_allemand <- round((allemand)/nb_lang * 100, 1)
+pct_allemand
+```
+```{r}
+
+cla_lang <- c( Français = pct_francais ,Néerlandais = pct_neerlandais , Anglais = pct_anglais ,Allemand = pct_allemand)
+cla_lang
+```
+
+
+```{r}
+sort(cla_lang, decreasing = TRUE)
+```
+
+
+
+
+
+```{r}
+barplot(sort(cla_lang, decreasing = TRUE),
+        main = "Langues demandées\n(% des offres où la langue est renseignée)",
+        ylab = "% d'offres",
+        las = 1,
+        col = "steelblue")
+```
+
+#### Interprétation
+
+Le **français** est demandé dans **91,4 %** des offres où la langue est renseignée, et **81 %** des offres demandent **uniquement** le français (13 224 sur 16 263). C'est cohérent avec la source : le Forem publie surtout des offres situées en Wallonie.
+
+Le **néerlandais** arrive en deuxième position (**13,7 %**). Cette part est très proche de celle des offres situées en Flandre (14,2 %, question 1). **Hypothèse :** le néerlandais serait surtout demandé pour les postes situés en Flandre, plutôt que pour les postes wallons.
+
+L'**anglais** (6,8 %) et l'**allemand** (1,5 %) sont peu demandés. L'allemand correspond probablement aux postes situés en Communauté germanophone ou près de la frontière.
+
+**Limites :**
+- La langue n'est renseignée que pour 16 263 offres sur 24 817 (66 %).
+- Le total dépasse 100 % (113,4 %) : une offre qui demande plusieurs langues est comptée dans chacune d'elles.
+- D'autres langues (espagnol, roumain, italien…) apparaissent dans moins de 1 % des offres ; elles ne sont pas représentées.
+
+### 4c. Le permis de conduire
+```{r}
+nb_permis <- sum(!is.na(data$permisdeconduire))
+nb_permis
+
+```
+```{r}
+head(sort(table(data$permisdeconduire), decreasing = TRUE), 10)
+```
+```{r}
+permis_B <- sum(grepl("B", data$permisdeconduire))
+permis_C <- sum(grepl("C", data$permisdeconduire))
+permis_D<- sum(grepl("D", data$permisdeconduire))
+permis_B
+permis_C
+permis_D
+```
+
+```{r}
+pct_permis_B <- round((permis_B)/nb_permis * 100, 1)
+pct_permis_B
+pct_permis_C <- round((permis_C)/nb_permis * 100, 1)
+pct_permis_C
+pct_permis_D <- round((permis_D)/nb_permis * 100, 1)
+pct_permis_D
+```
+
+```{r}
+
+cla_permis <- c( "Voiture(B)" = pct_permis_B ,"Camion(C)" = pct_permis_C , "Bus(D)" = pct_permis_D )
+cla_permis
+```
+
+```{r}
+sort(cla_permis, decreasing = TRUE)
+```
+
+```{r}
+barplot(sort(cla_permis, decreasing = TRUE),
+        main = "Permis de conduire demandé\n(% des offres où le permis est renseigné)",
+        ylab = "% d'offres",
+        las = 1,
+        col = "steelblue")
+```
+
+#### Interprétation
+
+Parmi les offres où le permis est renseigné, le **permis voiture (B)** domine très largement : il est demandé dans **85,3 %** des cas (6 717 offres). Le **permis camion (C)** suit avec **14,8 %** (1 164 offres), puis le **permis bus (D)** avec 0,8 % (63 offres).
+
+La part du permis camion est cohérente avec la question 3 : les métiers du transport (chauffeurs poids lourds, transport de marchandises) font partie des métiers les plus demandés.
+
+Sur l'ensemble des 24 817 offres, **au moins 27 %** demandent explicitement le permis B. Pour un demandeur d'emploi sans permis, c'est une part importante du marché qui lui est fermée.
+
+**Limites :**
+- Le permis n'est renseigné que pour 7 879 offres sur 24 817 (32 %). Une case vide peut avoir deux sens : soit **aucun permis n'est demandé** (poste de bureau, de vente…), soit le permis est **évident et non écrit** (chauffeur poids lourd). Les 85,3 % ne s'appliquent donc pas à l'ensemble des offres.
+- Le total dépasse légèrement 100 % (100,9 %) : certaines offres demandent plusieurs permis.
+- D'autres permis (moto A, tracteur G) apparaissent dans moins de 1 % des offres et ne sont pas représentés.
+
+## Question 5 : zoom sur les offres data
+
+```{r}
+data$analyst <- NULL
+```
+
+
+
+```{r}
+data$titreoffre[grepl("data|donnée|donnees", data$titreoffre, ignore.case = TRUE)]
+```
+
+
+
+
+```{r}
+offre_data <- grepl("data|donnée|donnees", data$titreoffre, ignore.case = TRUE) &
+  !grepl("center|protection", data$titreoffre, ignore.case = TRUE)
+sum(offre_data)
+```
+```{r}
+pct_data <- round(sum(offre_data) / nrow(data) * 100, 2)
+pct_data
+
+```
+```{r}
+sum(grepl("smals", data$titreoffre[offre_data], ignore.case = TRUE))
+sum(grepl("junior", data$titreoffre[offre_data], ignore.case = TRUE))
+```
+```{r}
+table(data$contrat_groupe[offre_data])
+```
+
+
+```{r}
+pct_contrat_data <- round((table(data$contrat_groupe[offre_data]))/sum(offre_data) * 100, 1)
+pct_contrat_data
+```
+
+```{r}
+pct_contrat[c("CDI", "CDD", "Intérimaire")]
+```
+
+```{r}
+rbind(Marché = sum(offre_data) , Data = table(data$contrat_groupe[offre_data]))
+```
+
+
+```{r}
+comparaison <- rbind(Marché = pct_contrat[c("CDI", "CDD", "Intérimaire")],
+                     Data   = pct_contrat_data[c("CDI", "CDD", "Intérimaire")])
+comparaison
+```
+
+
+```{r}
+barplot(comparaison,
+        beside = TRUE,
+        main = "Type de contrat : offres data comparées à l'ensemble du marché\n(% des offres de chaque groupe)",
+legend.text = TRUE,
+col = c("gray", "steelblue"),
+las = 1,
+ylim = c(0, 100),
+ylab = "% d'offres")
+```
+
+###Étape 5 : où se trouvent les offres data ?
+
+```{r}
+Wal <- sum(grepl("RÉGION WALLONNE", data$lieuxtravailregion[offre_data]))
+Fla <- sum(grepl("RÉGION FLAMANDE", data$lieuxtravailregion[offre_data]))
+Bru <- sum(grepl("BRUXELLES", data$lieuxtravailregion[offre_data]))
+Wal
+Fla
+Bru
+```
+##Étape 6 : quelles langues pour les offres data ?
+```{r}
+Francais <- sum(grepl("FR", data$languescodeiso2[offre_data]))
+Néerlandais <- sum(grepl("NL", data$languescodeiso2[offre_data]))
+Anglais <- sum(grepl("EN", data$languescodeiso2[offre_data]))
+sum(!is.na(data$languescodeiso2[offre_data]))
+```
+
+```{r}
+nb_lang_data <- sum(!is.na(data$languescodeiso2[offre_data]))
+```
+
+```{r}
+pct_fr_data  <- round((Francais)/nb_lang_data * 100, 1)
+pct_fr_data
+pct_nl_data  <- round((Néerlandais)/nb_lang_data * 100, 1)
+pct_nl_data
+pct_an_data  <- round((Anglais)/nb_lang_data * 100, 1)
+pct_an_data
+```
+
+### Interprétation
+
+Sur les 24 817 offres du Forem, seules **39 concernent un métier data** (0,16 %), après avoir retiré les « faux amis » (travaux de Data Center, Data Protection). Ces offres sont très concentrées : au moins 14 viennent d'un seul employeur, **Smals**, et **une seule** mentionne un poste junior.
+
+Leur profil est à l'opposé du marché général :
+
+- **Contrats :** 89,7 % de CDI, contre 26,2 % sur l'ensemble du marché ; l'intérim tombe à 7,7 % (contre 64,1 %).
+- **Lieux :** 30 offres sur 39 sont à **Bruxelles**, et seulement 3 en Wallonie, alors que 79,7 % de l'ensemble des offres sont wallonnes.
+- **Langues :** le **néerlandais** est demandé dans 50 % des offres data où la langue est renseignée (13,7 % sur le marché), et l'**anglais** dans 21,4 % (6,8 %).
+
+**Ce que cela signifie pour un junior data francophone en Wallonie :** le Forem n'est pas le bon canal pour trouver un poste data. Les rares offres publiées sont surtout bruxelloises, souvent bilingues, et rarement ouvertes aux débutants. Il vaut mieux viser directement les entreprises (candidatures spontanées, réseau) et considérer le néerlandais comme un atout à développer.
+
+**Limites :**
+- Les offres data sont repérées par mots-clés dans le titre : une offre « Analyste BI » sans le mot « data » n'est pas comptée.
+- 39 offres, c'est peu : les pourcentages indiquent des tendances.
+- La langue n'est renseignée que pour 28 offres data sur 39, et le total des langues dépasse 100 % (une offre peut en demander plusieurs).
+- Les données sont une photo d'un seul jour (1er novembre 2026).
+
+## Question 6 : conclusion
+
+Pour un junior data francophone, les chances sont nettement meilleures à Bruxelles, qui concentre la grande majorité des offres data (30 sur 39). Le Forem n’est pas le bon canal : ces offres y sont très rares (0,16 %) et presque toutes en CDI (89,7 %), loin du modèle de l’intérim qui domine le reste du marché. Il vaut mieux viser directement les entreprises (LinkedIn, sites carrière, candidatures spontanées), notamment les employeurs publics comme Smals, très présente dans ces offres. Enfin, le néerlandais, demandé dans la moitié des offres data, est la compétence qui ouvrirait le plus de portes, devant l’anglais (21 %).

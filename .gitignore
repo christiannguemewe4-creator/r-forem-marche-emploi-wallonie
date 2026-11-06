@@ -1,0 +1,7 @@
+CLAUDE.md
+.Rproj.user/
+.Rhistory
+*_files/
+
+/.quarto/
+**/*.quarto_ipynb
