@@ -93,7 +93,7 @@ pct_Bruxelles
 ```
 
  conclusion
-79,7 % des offres concernent un poste en Wallonie, contre 14,2 % en Flandre et 5,9 % à Bruxelles. Cette répartition s’explique par la source : le Forem est le service public de l’emploi wallon. Les offres de Flandre et de Bruxelles sont surtout diffusées par leurs propres services (VDAB et Actiris) : ces chiffres ne mesurent donc pas le marché de l’emploi de ces régions.
+79,7 % des offres concernent un poste en Wallonie, contre 14,2 % en Flandre et 5,9 % à Bruxelles. C'est normal vu la source : le Forem est le service public de l'emploi wallon. En Flandre et à Bruxelles, les offres passent surtout par VDAB et Actiris, donc ces chiffres ne mesurent pas le marché de l'emploi de ces deux régions.
 
 
 ```{r}
@@ -126,7 +126,7 @@ c(Hainaut = pct_Hainaut, Namur = pct_Namur,Liège = pct_Liège, Brabant_Wallon =
 cla_wallonie <- c(Hainaut = pct_Hainaut, Namur = pct_Namur,Liège = pct_Liège, Brabant_Wallon = pct_Brabant_Wallon, Luxembourg = pct_Luxembourg)
 sort(cla_wallonie, decreasing = TRUE)
 ```
-Le Hainaut concentre le plus d’offres (6 943, soit 28,0 % des offres), suivi de la province de Liège (5 873, soit 23,7 %). Ce sont les deux provinces les plus peuplées de Wallonie, avec ses plus grandes villes (Charleroi, Mons, Liège). Le Brabant wallon arrive en dernier (8,0 %) : proche de Bruxelles, il voit une partie de ses habitants travailler dans la capitale
+Le Hainaut a le plus d'offres (6 943, soit 28,0 %), suivi de la province de Liège (5 873, soit 23,7 %). Ce sont les deux provinces les plus peuplées de Wallonie, et on y trouve ses plus grandes villes (Charleroi, Mons, Liège). Le Brabant wallon arrive dernier avec 8,0 %. Il est proche de Bruxelles, et une partie de ses habitants travaille dans la capitale.
 
 ```{r}
 barplot(sort(cla_wallonie, decreasing = TRUE),cex.names = 0.7,
@@ -134,7 +134,7 @@ barplot(sort(cla_wallonie, decreasing = TRUE),cex.names = 0.7,
         ylab = "% offres d'emploi",
        xlab = "Province wallonne" ,col = "steelblue")
 ```
-À elles seules, les provinces du Hainaut (28,0 %) et de Liège (23,7 %) concentrent plus de la moitié des offres d’emploi diffusées par le Forem.
+Le Hainaut (28,0 %) et Liège (23,7 %) font à eux deux plus de la moitié des offres diffusées par le Forem.
 
 ### Question 2 : quels contrats ?
 #Étape 1 : créer la colonne
@@ -162,7 +162,7 @@ barplot(sort(pct_contrat, decreasing = TRUE),cex.names = 0.7,
         ylab = "% offres d'emploi",
        xlab = "Type contrat" ,col = "steelblue")
 ```
-L’intérim domine largement avec 15 917 offres (64,1 %), suivi du CDI (6 505 offres, 26,2 %). La catégorie Autre (étudiant, flexi-job, remplacement…) ne représente que 2,5 % des offres. Ce poids de l’intérim s’explique en partie par la source : une grande partie des offres diffusées par le Forem proviennent d’agences d’intérim partenaires. Pour un chercheur d’emploi, l’intérim n’est pas forcément une impasse : 7 offres d’intérim sur 10 proposent une option vers un CDI.
+L'intérim arrive très loin devant avec 15 917 offres (64,1 %), suivi du CDI (6 505 offres, 26,2 %). La catégorie Autres (étudiant, flexi-job, remplacement…) ne pèse que 2,5 %. Ce poids de l'intérim vient en partie de la source : beaucoup d'offres diffusées par le Forem viennent d'agences d'intérim partenaires. Pour un chercheur d'emploi, ce n'est pas forcément une impasse, puisque 7 offres d'intérim sur 10 proposent une option vers un CDI.
 
 ### Question 3 (les métiers)
 ###Étape 1 : « Non renseigné
@@ -190,7 +190,7 @@ barplot(rev(head(nb_metier, 15)), cex.names = 0.7,
 ```
 
 ### Interpretation
-Le premier « métier » du classement est en réalité l’absence d’information : 2 907 offres (11,7 %) n’ont pas de métier renseigné. Parmi les vrais métiers, le transport routier domine : il apparaît sous deux intitulés (conduite longue distance et conducteur de poids-lourd), qui totalisent 1 364 offres. Le reste du top 15 est dominé par des métiers techniques et manuels : mécanique, maintenance, électricité, soudage, usinage.
+Le premier « métier » du classement n'en est pas un : 2 907 offres (11,7 %) n'ont simplement pas de métier renseigné. Parmi les vrais métiers, c'est le transport routier qui vient en tête. Il apparaît sous deux intitulés (conduite longue distance et conducteur de poids-lourd) qui font 1 364 offres au total. Le reste du top 15, ce sont surtout des métiers techniques et manuels : mécanique, maintenance, électricité, soudage, usinage.
 
 ## Question 4 : quelles exigences ?
 ### 4a. Le niveau d'études.
@@ -280,13 +280,14 @@ barplot(cla_niv_etude,
         col = "steelblue")
 ```
 #### Interprétation
-Parmi les offres du Forem où le niveau d'études est renseigné, le **secondaire** domine (47,5 %), suivi du **primaire** (32,8 %). À eux deux, ils représentent **80,3 %** des offres. Le bachelier (18,0 %) et le master ou plus (3,0 %) ne pèsent que 21 %.
+Quand le niveau d'études est renseigné, c'est le secondaire qui revient le plus (47,5 %), puis le primaire (32,8 %). Ensemble, ils font 80,3 % des offres. Le bachelier (18,0 %) et le master ou plus (3,0 %) ne pèsent que 21 %.
 
-Ce résultat est cohérent avec les questions précédentes : les offres du Forem concernent surtout des métiers peu qualifiés, comme le transport et la logistique (question 3), et passent majoritairement par l'intérim (64,1 %, question 2).
+C'est cohérent avec les questions précédentes : les offres du Forem portent surtout sur des métiers peu qualifiés, comme le transport et la logistique (question 3), et passent en majorité par l'intérim (64,1 %, question 2).
 
-**Limites :**
-- Le niveau d'études n'est renseigné que pour 7 513 offres sur 24 817 (30 %). Rien ne garantit que ces offres soient représentatives des autres.
-- Le total dépasse 100 % (101,3 %) : certaines offres acceptent plusieurs niveaux et sont comptées dans plusieurs catégories.
+Limites :
+
+- Le niveau d'études n'est renseigné que pour 7 513 offres sur 24 817 (30 %). Rien ne dit que ces offres ressemblent aux autres.
+- Le total dépasse 100 % (101,3 %), car certaines offres acceptent plusieurs niveaux et sont comptées dans plusieurs catégories.
 
 ### 4b. Les langues
 ```{r}
@@ -358,16 +359,17 @@ barplot(sort(cla_lang, decreasing = TRUE),
 
 #### Interprétation
 
-Le **français** est demandé dans **91,4 %** des offres où la langue est renseignée, et **81 %** des offres demandent **uniquement** le français (13 224 sur 16 263). C'est cohérent avec la source : le Forem publie surtout des offres situées en Wallonie.
+Le français est demandé dans 91,4 % des offres où la langue est renseignée, et 81 % des offres ne demandent que le français (13 224 sur 16 263). Logique, puisque le Forem publie surtout des offres situées en Wallonie.
 
-Le **néerlandais** arrive en deuxième position (**13,7 %**). Cette part est très proche de celle des offres situées en Flandre (14,2 %, question 1). **Hypothèse :** le néerlandais serait surtout demandé pour les postes situés en Flandre, plutôt que pour les postes wallons.
+Le néerlandais vient ensuite (13,7 %), une part très proche de celle des offres situées en Flandre (14,2 %, question 1). Mon hypothèse : le néerlandais serait surtout demandé pour des postes en Flandre, beaucoup moins pour des postes wallons.
 
-L'**anglais** (6,8 %) et l'**allemand** (1,5 %) sont peu demandés. L'allemand correspond probablement aux postes situés en Communauté germanophone ou près de la frontière.
+L'anglais (6,8 %) et l'allemand (1,5 %) sont peu demandés. L'allemand correspond sans doute aux postes en Communauté germanophone ou près de la frontière.
 
-**Limites :**
+Limites :
+
 - La langue n'est renseignée que pour 16 263 offres sur 24 817 (66 %).
-- Le total dépasse 100 % (113,4 %) : une offre qui demande plusieurs langues est comptée dans chacune d'elles.
-- D'autres langues (espagnol, roumain, italien…) apparaissent dans moins de 1 % des offres ; elles ne sont pas représentées.
+- Le total dépasse 100 % (113,4 %), car une offre qui demande plusieurs langues est comptée pour chacune.
+- D'autres langues (espagnol, roumain, italien…) apparaissent dans moins de 1 % des offres. Je ne les ai pas représentées.
 
 ### 4c. Le permis de conduire
 ```{r}
@@ -416,15 +418,16 @@ barplot(sort(cla_permis, decreasing = TRUE),
 
 #### Interprétation
 
-Parmi les offres où le permis est renseigné, le **permis voiture (B)** domine très largement : il est demandé dans **85,3 %** des cas (6 717 offres). Le **permis camion (C)** suit avec **14,8 %** (1 164 offres), puis le **permis bus (D)** avec 0,8 % (63 offres).
+Quand le permis est renseigné, c'est presque toujours le permis voiture (B) : 85,3 % des cas (6 717 offres). Le permis camion (C) suit avec 14,8 % (1 164 offres), puis le permis bus (D) avec 0,8 % (63 offres).
 
-La part du permis camion est cohérente avec la question 3 : les métiers du transport (chauffeurs poids lourds, transport de marchandises) font partie des métiers les plus demandés.
+La part du permis camion rejoint la question 3, où les métiers du transport (chauffeurs poids lourds, transport de marchandises) sont parmi les plus demandés.
 
-Sur l'ensemble des 24 817 offres, **au moins 27 %** demandent explicitement le permis B. Pour un demandeur d'emploi sans permis, c'est une part importante du marché qui lui est fermée.
+Sur l'ensemble des 24 817 offres, au moins 27 % demandent explicitement le permis B. Sans permis, un demandeur d'emploi a donc une bonne partie du marché qui lui reste fermée.
 
-**Limites :**
-- Le permis n'est renseigné que pour 7 879 offres sur 24 817 (32 %). Une case vide peut avoir deux sens : soit **aucun permis n'est demandé** (poste de bureau, de vente…), soit le permis est **évident et non écrit** (chauffeur poids lourd). Les 85,3 % ne s'appliquent donc pas à l'ensemble des offres.
-- Le total dépasse légèrement 100 % (100,9 %) : certaines offres demandent plusieurs permis.
+Limites :
+
+- Le permis n'est renseigné que pour 7 879 offres sur 24 817 (32 %). Une case vide peut vouloir dire deux choses : soit aucun permis n'est demandé (poste de bureau, de vente…), soit le permis va de soi et personne ne l'a écrit (chauffeur poids lourd). Les 85,3 % ne valent donc pas pour l'ensemble des offres.
+- Le total dépasse un peu 100 % (100,9 %), car certaines offres demandent plusieurs permis.
 - D'autres permis (moto A, tracteur G) apparaissent dans moins de 1 % des offres et ne sont pas représentés.
 
 ## Question 5 : zoom sur les offres data
@@ -526,22 +529,23 @@ pct_an_data
 
 ### Interprétation
 
-Sur les 24 817 offres du Forem, seules **39 concernent un métier data** (0,16 %), après avoir retiré les « faux amis » (travaux de Data Center, Data Protection). Ces offres sont très concentrées : au moins 14 viennent d'un seul employeur, **Smals**, et **une seule** mentionne un poste junior.
+Sur les 24 817 offres du Forem, seules 39 concernent un métier data (0,16 %), une fois retirés les faux amis (travaux de Data Center, Data Protection). Elles sont très concentrées : au moins 14 viennent d'un seul employeur, Smals, et une seule mentionne un poste junior.
 
-Leur profil est à l'opposé du marché général :
+Leur profil n'a pas grand-chose à voir avec le reste du marché.
 
-- **Contrats :** 89,7 % de CDI, contre 26,2 % sur l'ensemble du marché ; l'intérim tombe à 7,7 % (contre 64,1 %).
-- **Lieux :** 30 offres sur 39 sont à **Bruxelles**, et seulement 3 en Wallonie, alors que 79,7 % de l'ensemble des offres sont wallonnes.
-- **Langues :** le **néerlandais** est demandé dans 50 % des offres data où la langue est renseignée (13,7 % sur le marché), et l'**anglais** dans 21,4 % (6,8 %).
+- Contrats : 89,7 % de CDI, contre 26,2 % sur l'ensemble du marché. L'intérim tombe à 7,7 % (contre 64,1 %).
+- Lieux : 30 offres sur 39 sont à Bruxelles et 3 seulement en Wallonie, alors que 79,7 % de toutes les offres sont wallonnes.
+- Langues : le néerlandais est demandé dans 50 % des offres data où la langue est renseignée (13,7 % sur le marché), l'anglais dans 21,4 % (6,8 %).
 
-**Ce que cela signifie pour un junior data francophone en Wallonie :** le Forem n'est pas le bon canal pour trouver un poste data. Les rares offres publiées sont surtout bruxelloises, souvent bilingues, et rarement ouvertes aux débutants. Il vaut mieux viser directement les entreprises (candidatures spontanées, réseau) et considérer le néerlandais comme un atout à développer.
+Pour un junior data francophone en Wallonie, le Forem n'est donc pas le bon canal. Les quelques offres publiées sont surtout bruxelloises, souvent bilingues et rarement ouvertes aux débutants. Mieux vaut viser directement les entreprises (candidatures spontanées, réseau) et voir le néerlandais comme un atout à travailler.
 
-**Limites :**
-- Les offres data sont repérées par mots-clés dans le titre : une offre « Analyste BI » sans le mot « data » n'est pas comptée.
-- 39 offres, c'est peu : les pourcentages indiquent des tendances.
+Limites :
+
+- Les offres data sont repérées par mots-clés dans le titre. Une offre « Analyste BI » sans le mot « data » n'est pas comptée.
+- 39 offres, c'est peu. Les pourcentages sont à lire comme des tendances.
 - La langue n'est renseignée que pour 28 offres data sur 39, et le total des langues dépasse 100 % (une offre peut en demander plusieurs).
 - Les données sont une photo d'un seul jour (1er novembre 2026).
 
 ## Question 6 : conclusion
 
-Pour un junior data francophone, les chances sont nettement meilleures à Bruxelles, qui concentre la grande majorité des offres data (30 sur 39). Le Forem n’est pas le bon canal : ces offres y sont très rares (0,16 %) et presque toutes en CDI (89,7 %), loin du modèle de l’intérim qui domine le reste du marché. Il vaut mieux viser directement les entreprises (LinkedIn, sites carrière, candidatures spontanées), notamment les employeurs publics comme Smals, très présente dans ces offres. Enfin, le néerlandais, demandé dans la moitié des offres data, est la compétence qui ouvrirait le plus de portes, devant l’anglais (21 %).
+Pour un junior data francophone, les chances sont bien meilleures à Bruxelles, où se trouve la grande majorité des offres data (30 sur 39). Le Forem n'est pas le bon canal : ces offres y sont très rares (0,16 %) et presque toutes en CDI (89,7 %), loin de l'intérim qui domine le reste du marché. Il vaut mieux viser directement les entreprises (LinkedIn, sites carrière, candidatures spontanées), y compris les employeurs publics comme Smals, très présente dans ces offres. Et le néerlandais, demandé dans la moitié des offres data, est la langue qui ouvrirait le plus de portes, devant l'anglais (21 %).
