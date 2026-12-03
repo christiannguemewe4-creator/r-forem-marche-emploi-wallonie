@@ -41,7 +41,7 @@ Statuts possibles : `à faire`, `en cours`, `terminé`.
 |---|---|---|---|
 | `gdprate` | 696 lignes pour 348 clés : 2 lignes par clé, même unité (`percent`) et même source (`tec00115`), valeurs différentes dans 335 cas sur 348 (ex. BE 2015 : 1,75 et 1,5) | **exclu** de l'analyse | Valeurs contradictoires pour une même observation, aucune colonne ne permet de savoir laquelle est correcte |
 | `popcruderate` | 406 lignes pour 348 clés : 58 clés en double (2 lignes, 2 valeurs différentes), uniquement en 2009 et 2020 (29 zones x 2 années) ; 2010 à 2019 propres (29 lignes pour 29 clés) | **2009 et 2020 exclus pour cet indicateur seulement** ; 2010 à 2019 gardés | Valeurs contradictoires limitées à 2 années : on retire seulement ce qui pose problème |
-| `unempl` | 6 264 lignes pour 348 clés (18 par clé) | à examiner | |
+| `unempl` | 6 264 lignes pour 348 clés : 18 lignes par clé, toutes les années, même unité (`percent`) et même source (`une_rt_a`), 18 valeurs différentes, dont certaines impossibles pour un pourcentage (ex. BE 2015 : 422, 408, 334, 297, probablement des milliers de personnes) | **exclu** de l'analyse | 18 mesures différentes mélangées sous le même nom, aucune colonne ne permet d'identifier le taux de chômage total |
 
 ## Résultats de référence (SQL)
 
