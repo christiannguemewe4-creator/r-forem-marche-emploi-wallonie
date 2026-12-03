@@ -1,0 +1,125 @@
+# Projet Eurostat : feuille de questions (SQL, R, Power BI)
+
+Fichier source : `EurostatIndicators.xlsx`, feuille `EurostatIndicators`.
+11 542 lignes, 7 colonnes : `key`, `ind`, `unit`, `source`, `geo`, `time`, `values`.
+15 indicateurs, 29 zones (27 pays + `EU27_2020` + `EA`), années 2009 à 2020.
+
+## Règles de travail
+
+1. On traite les questions dans l'ordre. Pas de question suivante tant que la question en cours n'est pas terminée.
+2. Pour chaque question : d'abord **SQL** (MySQL), puis **R** (R de base), puis **Power BI**.
+3. Christian écrit d'abord. Le prof corrige. Un indice seulement si Christian bloque, la solution seulement si l'indice ne suffit pas.
+4. Une question est **terminée** quand, dans les trois outils : le résultat est juste, il est vérifié (nombre de lignes, valeur connue, même résultat dans les 3 outils) et Christian a écrit un commentaire de 2 ou 3 phrases (ce que montre le résultat).
+5. Les trois outils doivent donner **le même résultat**. Si ce n'est pas le cas, on cherche pourquoi avant d'avancer.
+
+## Suivi
+
+| Étape | Sujet | SQL | R | Power BI | Commentaire écrit |
+|---|---|---|---|---|---|
+| 0 | Import et découverte | à faire | à faire | à faire | à faire |
+| 1 | Qualité : la clé et les doublons | à faire | à faire | à faire | à faire |
+| 2 | Qualité : unités et valeurs aberrantes | à faire | à faire | à faire | à faire |
+| 3 | Fiche Belgique 2019 | à faire | à faire | à faire | à faire |
+| 4 | Belgique face à l'UE | à faire | à faire | à faire | à faire |
+| 5 | Classement des pays | à faire | à faire | à faire | à faire |
+| 6 | Évolution d'une année à l'autre | à faire | à faire | à faire | à faire |
+| 7 | Moyennes sur la période | à faire | à faire | à faire | à faire |
+| 8 | Format long vers format large | à faire | à faire | à faire | à faire |
+| 9 | Le choc de 2020 | à faire | à faire | à faire | à faire |
+| 10 | Contrôle de cohérence d'un indicateur calculé | à faire | à faire | à faire | à faire |
+| 11 | Relation entre deux indicateurs | à faire | à faire | à faire | à faire |
+| 12 | Synthèse et tableau de bord | à faire | à faire | à faire | à faire |
+
+Statuts possibles : `à faire`, `en cours`, `terminé`.
+
+---
+
+## Étape 0 : Import et découverte
+
+- **SQL** : créer la base `eurostat` et la table `indicateurs_brut` (types adaptés à chaque colonne). Importer le fichier.
+- **R** : lire le fichier dans un data frame `ind`.
+- **Power BI** : importer le fichier avec Power Query, vérifier le type de chaque colonne.
+
+Questions à répondre dans les trois outils :
+1. Combien de lignes ? (contrôle : 11 542)
+2. Combien d'indicateurs différents, de zones différentes, d'années différentes ?
+3. Quelle est la première et la dernière année ?
+
+## Étape 1 : Qualité, la clé et les doublons
+
+La colonne `key` semble être un identifiant unique (indicateur + pays + année).
+1. Est-ce vrai ? Combien de valeurs de `key` apparaissent plus d'une fois ?
+2. Pour quels indicateurs trouve-t-on plusieurs lignes pour un même pays et une même année ? Combien de lignes par pays et par année, au maximum ?
+3. Décision à écrire : que fait-on de ces indicateurs pour la suite de l'analyse, et pourquoi ?
+
+## Étape 2 : Qualité, unités et valeurs aberrantes
+
+1. Lister chaque indicateur avec son unité, sa source, sa valeur minimale et sa valeur maximale.
+2. Repérer les valeurs impossibles pour l'unité annoncée (par exemple un pourcentage supérieur à 100).
+3. Décision à écrire : quelles lignes ou quels indicateurs garde-t-on pour la suite ?
+
+## Étape 3 : Fiche Belgique 2019
+
+Afficher, pour la Belgique (`BE`) et l'année 2019, la valeur de chaque indicateur jugé fiable à l'étape 1 et 2, avec son unité.
+
+## Étape 4 : La Belgique face à l'UE
+
+Pour le taux d'emploi (`employ`), l'inflation (`infrate`), la dette publique (`govdebt`) et l'espérance de vie (`lifeexp`) :
+1. Comparer chaque année la Belgique et l'UE (`EU27_2020`).
+2. Calculer l'écart Belgique moins UE.
+3. Sur quels indicateurs la Belgique est-elle au-dessus de l'UE pendant toute la période ?
+
+## Étape 5 : Classement des pays
+
+Pour l'année 2019, sans `EU27_2020` ni `EA` (ce ne sont pas des pays) :
+1. Classer les 27 pays selon la dette publique (`govdebt`), du plus endetté au moins endetté.
+2. Afficher le top 5 et le bas du classement (5 derniers).
+3. Quelle est la place de la Belgique ?
+
+## Étape 6 : Évolution d'une année à l'autre
+
+Pour le taux d'emploi (`employ`) de la Belgique :
+1. Calculer la variation par rapport à l'année précédente (en points de pourcentage).
+2. Quelle année a la plus forte hausse ? La plus forte baisse ?
+3. Même question pour tous les pays : quel pays a la plus forte hausse sur une seule année, et quelle année ?
+
+## Étape 7 : Moyennes sur la période
+
+Pour le PIB par habitant en standard de pouvoir d'achat (`gdppps`) :
+1. Calculer la moyenne 2009-2020 de chaque pays.
+2. Quels pays sont au-dessus de la moyenne de l'UE (`EU27_2020`) sur la même période ?
+3. Combien de pays sont au-dessus ? La Belgique en fait-elle partie ?
+
+## Étape 8 : Format long vers format large
+
+Pour 2019 et pour la Belgique et ses voisins (`BE`, `FR`, `NL`, `DE`, `LU`) :
+construire un tableau avec **une ligne par pays** et **une colonne par indicateur** (au moins `pop`, `employ`, `infrate`, `govdebt`, `lifeexp`, `gdppps`).
+
+## Étape 9 : Le choc de 2020
+
+1. Pour chaque pays, calculer la variation 2019 → 2020 du PIB courant (`gdpcur`, en %) et du taux d'emploi (`employ`, en points).
+2. Quels sont les 3 pays les plus touchés sur le PIB ? Sur l'emploi ?
+3. Les pays les plus touchés sur le PIB sont-ils aussi les plus touchés sur l'emploi ?
+
+## Étape 10 : Contrôle de cohérence d'un indicateur calculé
+
+L'indicateur `govdebthab` (dette publique par habitant, en milliers d'euros) a une source `custom` : il a été calculé.
+1. Le recalculer à partir de la dette en millions d'euros (`gov_10dd_edpt1`) et de la population (`pop`, en millions de personnes).
+2. Comparer le résultat recalculé avec `govdebthab`. Les deux sont-ils égaux ? Si non, pour quels pays et quelles années, et de combien ?
+
+## Étape 11 : Relation entre deux indicateurs
+
+Pour l'année 2019, sur les 27 pays :
+1. Mettre côte à côte le taux d'emploi (`employ`) et le taux de risque de pauvreté (`atriskpov`).
+2. Calculer le coefficient de corrélation entre les deux.
+   - SQL : avec la formule (moyennes, sommes de produits).
+   - R : `cor()`, puis `cor.test()`, puis une régression `lm()`.
+   - Power BI : nuage de points avec une ligne de tendance.
+3. Interpréter : sens de la relation, force, significativité (R), limites (corrélation n'est pas causalité, 27 points seulement).
+
+## Étape 12 : Synthèse et tableau de bord
+
+- **SQL** : créer une vue propre (`v_indicateurs_propres`) avec uniquement les données gardées après les étapes 1 et 2.
+- **R** : un document Quarto avec les résultats principaux et 3 graphiques.
+- **Power BI** : un tableau de bord d'une page (filtre par pays et par année, carte ou classement, évolution dans le temps, comparaison avec l'UE).
+- **Conclusion écrite** : 5 phrases maximum, comme pour un recruteur.
