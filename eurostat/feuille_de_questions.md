@@ -19,7 +19,7 @@ Fichier source : `EurostatIndicators.xlsx`, feuille `EurostatIndicators`.
 |---|---|---|---|---|---|
 | 0 | Import et découverte | terminé | à faire | à faire | fait (SQL) |
 | 1 | Qualité : la clé et les doublons | terminé | à faire | à faire | fait (SQL) |
-| 2 | Qualité : unités et valeurs aberrantes | à faire | à faire | à faire | à faire |
+| 2 | Qualité : unités et valeurs aberrantes | en cours | à faire | à faire | à faire |
 | 3 | Fiche Belgique 2019 | à faire | à faire | à faire | à faire |
 | 4 | Belgique face à l'UE | à faire | à faire | à faire | à faire |
 | 5 | Classement des pays | à faire | à faire | à faire | à faire |
@@ -43,6 +43,17 @@ Statuts possibles : `à faire`, `en cours`, `terminé`.
 | `popcruderate` | 406 lignes pour 348 clés : 58 clés en double (2 lignes, 2 valeurs différentes), uniquement en 2009 et 2020 (29 zones x 2 années) ; 2010 à 2019 propres (29 lignes pour 29 clés) | **2009 et 2020 exclus pour cet indicateur seulement** ; 2010 à 2019 gardés | Valeurs contradictoires limitées à 2 années : on retire seulement ce qui pose problème |
 | `unempl` | 6 264 lignes pour 348 clés : 18 lignes par clé, toutes les années, même unité (`percent`) et même source (`une_rt_a`), 18 valeurs différentes, dont certaines impossibles pour un pourcentage (ex. BE 2015 : 422, 408, 334, 297, probablement des milliers de personnes) | **exclu** de l'analyse | 18 mesures différentes mélangées sous le même nom, aucune colonne ne permet d'identifier le taux de chômage total |
 
+### Anomalies repérées en Q2.2 (décisions à prendre en Q2.3, prochaine séance)
+
+| Indicateur | Anomalie | Piste de décision |
+|---|---|---|
+| `unempl` | maximum 23 925 « percent » | déjà exclu en Q1 |
+| `govdebt` | valeurs identiques à `budgetbalance` sur les 348 lignes (ex. BE 2019 : -1,9) : ce n'est pas la dette en % du PIB | exclure, ou recalculer à partir de `gov_10dd_edpt1` et `gdpcur` (attention : Q4 et Q5 utilisent `govdebt`) |
+| `deprived` | 1 valeur négative (LU 2020 : -1,67), impossible pour une part de population | exclure cette ligne |
+| `govdebthab` | maximum 1 638 063 « KEUR » (EA 2015) ; BE 2019 = 40 985 « KEUR », soit 41 millions d'euros par habitant : l'unité annoncée est fausse | à traiter en lien avec Q10 |
+
+Négatifs normaux (pas des anomalies) : `budgetbalance` (déficit), `infrate` (baisse des prix), `gdprate` (récession), `popcruderate` (population en baisse).
+
 ## Résultats de référence (SQL)
 
 | Question | Résultat SQL |
@@ -51,6 +62,7 @@ Statuts possibles : `à faire`, `en cours`, `terminé`.
 | Q1.1 | 5 220 clés distinctes pour 11 542 lignes : 6 322 lignes en trop |
 | Q1.2 | Indicateurs avec plusieurs lignes par clé : `unempl` 6 264 / 348, `gdprate` 696 / 348, `popcruderate` 406 / 348 |
 | Q1.3 | `gdprate` : 2 valeurs par clé, toutes les années (335 couples sur 348 différents). `popcruderate` : 58 clés en double, uniquement 2009 et 2020. `unempl` : 18 valeurs par clé, toutes les années |
+| Q2.1 | 15 lignes (ind, unit, source, min, max). Voir les anomalies ci-dessous |
 | Q1 (bilan) | Après exclusion : 12 indicateurs complets x 348 + `popcruderate` 2010-2019 (290) = 4 466 lignes attendues (à vérifier avec la vue de Q12) |
 
 ---
