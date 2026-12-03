@@ -18,7 +18,7 @@ Fichier source : `EurostatIndicators.xlsx`, feuille `EurostatIndicators`.
 | Étape | Sujet | SQL | R | Power BI | Commentaire écrit |
 |---|---|---|---|---|---|
 | 0 | Import et découverte | terminé | à faire | à faire | fait (SQL) |
-| 1 | Qualité : la clé et les doublons | en cours | à faire | à faire | à faire |
+| 1 | Qualité : la clé et les doublons | terminé | à faire | à faire | fait (SQL) |
 | 2 | Qualité : unités et valeurs aberrantes | à faire | à faire | à faire | à faire |
 | 3 | Fiche Belgique 2019 | à faire | à faire | à faire | à faire |
 | 4 | Belgique face à l'UE | à faire | à faire | à faire | à faire |
@@ -50,6 +50,8 @@ Statuts possibles : `à faire`, `en cours`, `terminé`.
 | Q0 | 11 542 lignes, 15 indicateurs, 29 zones, 12 années, 2009 à 2020 (5 220 lignes attendues si une ligne par indicateur, zone et année) |
 | Q1.1 | 5 220 clés distinctes pour 11 542 lignes : 6 322 lignes en trop |
 | Q1.2 | Indicateurs avec plusieurs lignes par clé : `unempl` 6 264 / 348, `gdprate` 696 / 348, `popcruderate` 406 / 348 |
+| Q1.3 | `gdprate` : 2 valeurs par clé, toutes les années (335 couples sur 348 différents). `popcruderate` : 58 clés en double, uniquement 2009 et 2020. `unempl` : 18 valeurs par clé, toutes les années |
+| Q1 (bilan) | Après exclusion : 12 indicateurs complets x 348 + `popcruderate` 2010-2019 (290) = 4 466 lignes attendues (à vérifier avec la vue de Q12) |
 
 ---
 
