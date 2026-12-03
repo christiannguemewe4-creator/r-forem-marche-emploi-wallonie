@@ -6,17 +6,18 @@ Fichier source : `EurostatIndicators.xlsx`, feuille `EurostatIndicators`.
 
 ## Règles de travail
 
-1. On traite les questions dans l'ordre. Pas de question suivante tant que la question en cours n'est pas terminée.
-2. Pour chaque question : d'abord **SQL** (MySQL), puis **R** (R de base), puis **Power BI**.
+1. On fait **tout le projet en SQL d'abord** (Q0 à Q12), **puis tout en R**, **puis tout en Power BI**.
+2. Dans chaque outil, on traite les questions dans l'ordre. Pas de question suivante tant que la question en cours n'est pas terminée.
 3. Christian écrit d'abord. Le prof corrige. Un indice seulement si Christian bloque, la solution seulement si l'indice ne suffit pas.
-4. Une question est **terminée** quand, dans les trois outils : le résultat est juste, il est vérifié (nombre de lignes, valeur connue, même résultat dans les 3 outils) et Christian a écrit un commentaire de 2 ou 3 phrases (ce que montre le résultat).
-5. Les trois outils doivent donner **le même résultat**. Si ce n'est pas le cas, on cherche pourquoi avant d'avancer.
+4. Une question est **terminée** dans un outil quand le résultat est juste, vérifié (nombre de lignes, valeur connue) et commenté par Christian (2 ou 3 phrases dans le script).
+5. En R puis en Power BI, chaque résultat doit être **identique au résultat SQL**. Si ce n'est pas le cas, on cherche pourquoi avant d'avancer.
+6. Les décisions de nettoyage prises en SQL (Q1, Q2) sont notées dans la section « Décisions de nettoyage » ci-dessous, pour les appliquer à l'identique en R et en Power BI.
 
 ## Suivi
 
 | Étape | Sujet | SQL | R | Power BI | Commentaire écrit |
 |---|---|---|---|---|---|
-| 0 | Import et découverte | terminé | à faire | à faire | à faire |
+| 0 | Import et découverte | terminé | à faire | à faire | fait (SQL) |
 | 1 | Qualité : la clé et les doublons | à faire | à faire | à faire | à faire |
 | 2 | Qualité : unités et valeurs aberrantes | à faire | à faire | à faire | à faire |
 | 3 | Fiche Belgique 2019 | à faire | à faire | à faire | à faire |
@@ -31,6 +32,16 @@ Fichier source : `EurostatIndicators.xlsx`, feuille `EurostatIndicators`.
 | 12 | Synthèse et tableau de bord | à faire | à faire | à faire | à faire |
 
 Statuts possibles : `à faire`, `en cours`, `terminé`.
+
+## Décisions de nettoyage
+
+(À remplir pendant Q1 et Q2 en SQL.)
+
+## Résultats de référence (SQL)
+
+| Question | Résultat SQL |
+|---|---|
+| Q0 | 11 542 lignes, 15 indicateurs, 29 zones, 12 années, 2009 à 2020 (5 220 lignes attendues si une ligne par indicateur, zone et année) |
 
 ---
 
