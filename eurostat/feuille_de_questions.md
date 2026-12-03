@@ -16,7 +16,7 @@ Fichier source : `EurostatIndicators.xlsx`, feuille `EurostatIndicators`.
 
 | Étape | Sujet | SQL | R | Power BI | Commentaire écrit |
 |---|---|---|---|---|---|
-| 0 | Import et découverte | à faire | à faire | à faire | à faire |
+| 0 | Import et découverte | en cours (requêtes justes, commentaire à écrire) | à faire | à faire | à faire |
 | 1 | Qualité : la clé et les doublons | à faire | à faire | à faire | à faire |
 | 2 | Qualité : unités et valeurs aberrantes | à faire | à faire | à faire | à faire |
 | 3 | Fiche Belgique 2019 | à faire | à faire | à faire | à faire |
